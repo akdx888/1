@@ -13,6 +13,21 @@ router.get('/', authenticateToken, requireAdmin, async (req, res) => {
   }
 });
 
+router.get('/count', authenticateToken, async (req, res) => {
+  try {
+    const adminCount = await query('SELECT COUNT(*) as count FROM users WHERE role = ?', ['admin']);
+    const dashboardCount = await query('SELECT COUNT(*) as count FROM users WHERE role = ?', ['dashboard']);
+    
+    res.json({
+      admin: adminCount[0].count,
+      dashboard: dashboardCount[0].count,
+      total: adminCount[0].count + dashboardCount[0].count
+    });
+  } catch (error) {
+    res.status(500).json({ error: '服务器内部错误' });
+  }
+});
+
 router.get('/:id', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -108,21 +123,6 @@ router.delete('/:id', authenticateToken, requireAdmin, async (req, res) => {
     );
 
     res.json({ message: '用户删除成功' });
-  } catch (error) {
-    res.status(500).json({ error: '服务器内部错误' });
-  }
-});
-
-router.get('/count', authenticateToken, async (req, res) => {
-  try {
-    const adminCount = await query('SELECT COUNT(*) as count FROM users WHERE role = ?', ['admin']);
-    const dashboardCount = await query('SELECT COUNT(*) as count FROM users WHERE role = ?', ['dashboard']);
-    
-    res.json({
-      admin: adminCount[0].count,
-      dashboard: dashboardCount[0].count,
-      total: adminCount[0].count + dashboardCount[0].count
-    });
   } catch (error) {
     res.status(500).json({ error: '服务器内部错误' });
   }
