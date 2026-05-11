@@ -57,3 +57,13 @@ export const users = {
   delete: (id) => instance.delete(`/users/${id}`),
   getCount: () => instance.get('/users/count')
 }
+
+export const external = {
+  getAll: () => instance.get('/external'),
+  getById: (id) => instance.get(`/external/${id}`),
+  create: (data) => instance.post('/external', data),
+  update: (id, data) => instance.put(`/external/${id}`, data),
+  delete: (id) => instance.delete(`/external/${id}`),
+  fetchOne: (id) => instance.post(`/external/${id}/fetch`),
+  fetchAll: () => instance.post('/external/fetch-all')
+}

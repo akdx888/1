@@ -17,10 +17,12 @@ app.use(express.static(path.join(__dirname, '../frontend/dist')));
 const authRoutes = require('./routes/auth');
 const dataRoutes = require('./routes/data');
 const userRoutes = require('./routes/users');
+const externalRoutes = require('./routes/external');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/data', dataRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/external', externalRoutes);
 
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/dist', 'index.html'));

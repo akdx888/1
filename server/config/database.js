@@ -60,6 +60,22 @@ const initDatabase = async () => {
         )
       `);
 
+      db.run(`
+        CREATE TABLE IF NOT EXISTS external_data (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          source_url TEXT,
+          data_type TEXT NOT NULL,
+          content TEXT,
+          metadata TEXT,
+          last_fetch TEXT,
+          created_by INTEGER,
+          created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+          updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+        )
+      `);
+
       db.get('SELECT COUNT(*) as count FROM users WHERE username = ?', ['admin'], async (err, row) => {
         if (err) {
           console.error('Error checking admin user:', err);

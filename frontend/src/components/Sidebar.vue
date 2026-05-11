@@ -23,6 +23,11 @@
             操作日志
           </a>
         </li>
+        <li>
+          <a :class="{ active: currentRoute === '/external-data' }" href="#/external-data">
+            外部数据
+          </a>
+        </li>
       </ul>
     </nav>
   </aside>

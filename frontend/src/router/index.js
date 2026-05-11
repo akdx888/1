@@ -4,6 +4,7 @@ import Dashboard from '../views/Dashboard.vue'
 import DataSources from '../views/DataSources.vue'
 import Users from '../views/Users.vue'
 import Logs from '../views/Logs.vue'
+import ExternalData from '../views/ExternalData.vue'
 
 const routes = [
   {
@@ -30,6 +31,11 @@ const routes = [
     path: '/logs',
     name: 'Logs',
     component: Logs
+  },
+  {
+    path: '/external-data',
+    name: 'ExternalData',
+    component: ExternalData
   }
 ]
 
